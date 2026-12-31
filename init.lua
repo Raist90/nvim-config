@@ -33,7 +33,6 @@ vim.pack.add({
   "https://github.com/b0o/schemastore.nvim",
   "https://github.com/stevearc/conform.nvim",
   "https://github.com/lewis6991/gitsigns.nvim",
-  "https://github.com/numToStr/Comment.nvim",
   "https://github.com/JoosepAlviste/nvim-ts-context-commentstring",
   "https://github.com/nvim-mini/mini.pairs",
   "https://github.com/nvim-mini/mini.files",
@@ -499,14 +498,13 @@ for _, parser in ipairs(parsers) do
   ts.install(parser)
 end
 
--- Not every tree-sitter parser is the same as the file type detected
--- So the patterns need to be registered more cleverly
-local patterns = {}
+-- nvim-treesitter registers filetype aliases (typescriptreact -> tsx, sh -> bash,
+-- and so on) from its plugin/ scripts, which run after init.lua. Resolve the
+-- language at FileType time instead of precomputing patterns here, and only
+-- start highlighting for languages in the parsers list above.
+local installed = {}
 for _, parser in ipairs(parsers) do
-  local parser_patterns = vim.treesitter.language.get_filetypes(parser)
-  for _, pp in pairs(parser_patterns) do
-    table.insert(patterns, pp)
-  end
+  installed[parser] = true
 end
 
 vim.wo[0][0].foldexpr = "v:lua.vim.treesitter.foldexpr()"
@@ -514,9 +512,11 @@ vim.wo[0][0].foldmethod = "expr"
 vim.api.nvim_command("set nofoldenable")
 
 vim.api.nvim_create_autocmd("FileType", {
-  pattern = patterns,
   callback = function()
-    vim.treesitter.start()
+    local lang = vim.treesitter.language.get_lang(vim.bo.filetype)
+    if lang and installed[lang] then
+      pcall(vim.treesitter.start, 0, lang)
+    end
   end,
 })
 
@@ -834,14 +834,6 @@ require("gitsigns").setup({
     -- Text object
     map({ "o", "x" }, "ih", gs.select_hunk, { desc = "Git: Select hunk" })
   end,
-})
-
--- ---------------------------------------------------------------------------
--- Comment.nvim
--- ---------------------------------------------------------------------------
----@diagnostic disable-next-line: missing-fields
-require("Comment").setup({
-  pre_hook = require("ts_context_commentstring.integrations.comment_nvim").create_pre_hook(),
 })
 
 -- ---------------------------------------------------------------------------
