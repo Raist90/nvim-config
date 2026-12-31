@@ -12,7 +12,7 @@ map("<C-k>", "<C-w>k", "Go to Upper Window")
 map("<C-l>", "<C-w>l", "Go to Right Window")
 
 map("<leader>pm", "<cmd>Mason<cr>", "Mason")
-map("<leader>pl", "<cmd>Lazy<cr>", "Lazy")
+map("<leader>pl", "<cmd>packupdate<cr>", "Plugin Updates")
 
 map("<leader>gb", "<cmd>Gitsigns blame_line<cr>", "Git Blame Line")
 map("<leader>gB", "<cmd>Gitsigns blame<cr>", "Git Blame")

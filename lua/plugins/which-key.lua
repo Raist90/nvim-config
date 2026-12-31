@@ -1,8 +1,13 @@
-return { -- Useful plugin to show you pending keybinds.
-  "folke/which-key.nvim",
-  event = "VeryLazy", -- Sets the loading event to 'VimEnter'
+-- Deferred: loaded on VimEnter or on the first <leader>? press.
+local loaded = false
 
-  opts = {
+local function load()
+  if loaded then
+    return
+  end
+  loaded = true
+  vim.cmd.packadd("which-key.nvim")
+  require("which-key").setup({
     -- delay between pressing a key and opening which-key (milliseconds)
     -- this setting is independent of vim.opt.timeoutlen
     delay = 0,
@@ -30,14 +35,15 @@ return { -- Useful plugin to show you pending keybinds.
     win = {
       border = "single",
     },
-  },
-  keys = {
-    {
-      "<leader>?",
-      function()
-        require("which-key").show({ global = false })
-      end,
-      desc = "Buffer Local Keymaps (which-key)",
-    },
-  },
-}
+  })
+end
+
+vim.api.nvim_create_autocmd("VimEnter", {
+  once = true,
+  callback = load,
+})
+
+vim.keymap.set("n", "<leader>?", function()
+  load()
+  require("which-key").show({ global = false })
+end, { desc = "Buffer Local Keymaps (which-key)" })
