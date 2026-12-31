@@ -11,7 +11,9 @@ function L.run(dir)
   if handle then
     while true do
       local name, type = vim.uv.fs_scandir_next(handle)
-      if not name then break end
+      if not name then
+        break
+      end
       -- vim.uv.fs_stat follows symlinks automatically
       local stat = vim.uv.fs_stat(dir .. "/" .. name)
       if stat and stat.type == "directory" then
