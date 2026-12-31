@@ -1,4 +1,5 @@
 local autocmd = require("lsplorer.autocmd")
+local config = require("lsplorer.config")
 local keymaps = require("lsplorer.keymaps")
 local ui = require("lsplorer.ui")
 local util = require("lsplorer.util")
@@ -56,6 +57,10 @@ L.toggle_lsplorer = function()
 end
 
 L.autostart = function()
+  if config.opts.disable_autostart then
+    return
+  end
+
   local args = vim.fn.argv()
   local first_arg = args[1] or ""
 

@@ -78,7 +78,6 @@ require("catppuccin").setup({
     diffview = true,
     fzf = true,
     neotree = true,
-    dashboard = true,
     notify = true,
     treesitter = true,
     which_key = true,
@@ -147,38 +146,6 @@ require("snacks").setup({
   -- or leave it empty to use the default settings
   -- refer to the configuration section below
   bigfile = { enabled = true },
-  dashboard = {
-    enabled = true,
-    preset = {
-      header = [[
-=================     ===============     ===============   ========  ========
-\ . . . . . . .\   //. . . . . . .\   //. . . . . . .\  \. . .\// . . //
-||. . ._____. . .|| ||. . ._____. . .|| ||. . ._____. . .|| || . . .\/ . . .||
-|| . .||   ||. . || ||. .||   ||. . || || . .||   ||. . || ||. . . . . . . ||
-||. . ||   || . .|| ||. . ||   ||. .|| ||. . ||   ||. .|| || . | . . . . .||
-|| . .||   ||. _-|| ||-_ .||   ||. . || || . .||   ||. _-|| ||-_.|\ . . . . ||
-||. . ||   ||-'  || ||  `-||   || . .|| ||. . ||   ||-'  || ||  `|\_ . .|. .||
-|| . _||   ||    || ||    ||   ||_ . || || . _||   ||    || ||   |\ `-_/| . ||
-||_-' ||  .|/    || ||    \|.  || `-_|| ||_-' ||  .|/    || ||   | \  / |-_.||
-||    ||_-'      || ||      `-_||    || ||    ||_-'      || ||   | \  / |  `||
-||    `'         || ||         `'    || ||    `'         || ||   | \  / |   ||
-||            .===' `===.         .==='.`===.         .===' /==. |  \/  |   ||
-||         .=='   \_|-_ `===. .==='   _|_   `===. .===' _-|/   `==  \/  |   ||
-||      .=='    _-'    `-_  `='    _-'   `-_    `='  _-'   `-_  /|  \/  |   ||
-||   .=='    _-'          '-__\._-'         '-_./__-'         `' |. /|  |   ||
-||.=='    _-'                                                     `' |  /==.||
-=='    _-'                        N E O V I M                         \/   `==
-\   _-'                                                                `-_   /
- `''                                                                      ``'
-]],
-    },
-    -- The default layout ends with a "startup" section that reads
-    -- lazy.nvim's stats. Override it so the dashboard works without lazy.
-    sections = {
-      { section = "header" },
-      { section = "keys", gap = 1, padding = 1 },
-    },
-  },
   indent = {
     enabled = true,
     indent = {
@@ -455,6 +422,29 @@ map("gra", function()
 end, "LSP Code Actions")
 
 require("fzf-lua").register_ui_select()
+
+local function open_directory_picker()
+  local args = vim.fn.argv()
+  if #args ~= 1 or vim.fn.isdirectory(args[1]) ~= 1 then
+    return
+  end
+
+  local dir = vim.fn.fnamemodify(args[1], ":p:h")
+  local dir_buf = vim.api.nvim_get_current_buf()
+
+  if vim.fn.isdirectory(vim.api.nvim_buf_get_name(dir_buf)) == 1 then
+    vim.cmd("enew")
+    vim.api.nvim_buf_delete(dir_buf, { force = true })
+  end
+
+  vim.schedule(function()
+    require("fzf-lua").files({ cwd = dir })
+  end)
+end
+
+vim.api.nvim_create_autocmd("VimEnter", {
+  callback = open_directory_picker,
+})
 
 -- ---------------------------------------------------------------------------
 -- nvim-treesitter

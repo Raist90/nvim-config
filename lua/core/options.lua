@@ -6,6 +6,9 @@ vim.g.netrw_winsize = 15
 
 opt.winborder = "single"
 
+-- Don't show Neovim's built-in intro text when opening with no arguments
+opt.shortmess:append("I")
+
 -- Don't show the ~ at the end of the buffer
 opt.fillchars:append({ eob = " " })
 

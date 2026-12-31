@@ -7,10 +7,12 @@ local config = {}
 ---@class LsplorerOpts
 ---@field ui LsplorerBufferOpts
 ---@field follow_active_buffer boolean
+---@field disable_autostart boolean
 
 ---@type LsplorerOpts
 local default_opts = {
   follow_active_buffer = true, -- Automatically update the explorer when changing buffers
+  disable_autostart = true, -- Don't open lsplorer automatically when starting with a directory
   ui = {
     side = "topleft",
     width = 30,
