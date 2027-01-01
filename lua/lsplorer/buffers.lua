@@ -2,7 +2,7 @@ local buffers = {}
 local B = {}
 
 -- Helper function to wipe buffers matching a path (for deleted files/directories)
--- Uses snacks.nvim's approach: find replacement buffer first, then switch windows, then wipe
+-- Find replacement buffer first, then switch windows, then wipe
 function B.wipe_buffers_for_path(path, is_dir)
   -- First pass: collect all buffers that need to be wiped
   local buffers_to_wipe = {}
@@ -44,7 +44,7 @@ function B.wipe_buffers_for_path(path, is_dir)
     end
   end
 
-  -- Second pass: wipe each buffer using snacks.nvim's non-destructive approach
+  -- Second pass: wipe each buffer non-destructively
   for _, buf in ipairs(buffers_to_wipe) do
     -- Get the most recently used listed buffer (excluding the one being deleted)
     local info = vim.fn.getbufinfo({ buflisted = 1 })

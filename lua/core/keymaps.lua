@@ -25,14 +25,6 @@ map("<leader>qc", function()
   vim.cmd("cclose")
 end, "Close Quickfix List")
 
-map("<leader>nh", function()
-  require("snacks").notifier.show_history()
-end, "Show Notification History")
-
--- map("<leader>Z", function()
---   require("snacks").zen()
--- end, "Toggle Zen Mode")
-
 map("<leader>ld", function()
   vim.diagnostic.open_float(nil, { focusable = true, scope = "cursor" })
 end, "Open Diagnostic Float")

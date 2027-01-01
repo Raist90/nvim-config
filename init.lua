@@ -19,7 +19,6 @@ vim.api.nvim_create_autocmd("PackChanged", {
 -- sections further down this file).
 vim.pack.add({
   { src = "https://github.com/catppuccin/nvim", name = "catppuccin" },
-  "https://github.com/folke/snacks.nvim",
   { src = "https://github.com/saghen/blink.cmp", version = vim.version.range("1.*") },
   "https://github.com/fang2hou/blink-copilot",
   "https://github.com/folke/lazydev.nvim",
@@ -89,11 +88,6 @@ require("catppuccin").setup({
     mini = {
       enabled = true,
     },
-    snacks = {
-      enabled = true,
-      -- indent_scope_color = "surface2",
-      indent_scope_color = "lavender",
-    },
     flash = true,
   },
   custom_highlights = function(colors)
@@ -132,87 +126,12 @@ require("catppuccin").setup({
       LsplorerWinbarInactive = { fg = colors.subtext0 },
 
       GitSignsCurrentLineBlame = { fg = colors.overlay1 },
+
+      IndentGuide = { fg = colors.surface0 },
     }
   end,
 })
 vim.cmd("colorscheme catppuccin-mocha")
-
--- ---------------------------------------------------------------------------
--- snacks.nvim
--- ---------------------------------------------------------------------------
----@diagnostic disable: missing-fields
-require("snacks").setup({
-  -- your configuration comes here
-  -- or leave it empty to use the default settings
-  -- refer to the configuration section below
-  bigfile = { enabled = true },
-  indent = {
-    enabled = true,
-    indent = {
-      hl = "SnacksIndent",
-      -- char = "┊",
-    },
-    animate = {
-      enabled = false,
-    },
-    scope = {
-      enabled = true,
-    },
-  },
-  input = { enabled = true },
-  lazygit = { enabled = false },
-  notifier = { enabled = true },
-  quickfile = { enabled = false },
-  picker = { enabled = false },
-  scope = { enabled = true },
-  statuscolumn = { enabled = false },
-  terminal = {
-    enabled = false,
-    win = {
-      height = 0.3,
-    },
-  },
-  words = { enabled = false },
-  zen = { enabled = false, toggles = { dim = false }, show = { statusline = true } },
-  styles = {
-    notification = {
-      relative = "editor",
-      border = "single",
-    },
-    notification_history = {
-      relative = "editor",
-      border = "single",
-    },
-    zen = {
-      enter = true,
-      fixbuf = false,
-      minimal = false,
-      width = 0.7,
-      height = 0,
-      backdrop = {
-        transparent = false,
-        blend = 70,
-      },
-      keys = { q = false },
-      zindex = 40,
-      wo = {
-        winhighlight = "NormalFloat:Normal",
-      },
-      w = {
-        snacks_main = true,
-      },
-    },
-  },
-})
----@diagnostic enable: missing-fields
-
-vim.keymap.set("n", "<leader>c", function()
-  require("snacks").bufdelete()
-end, { desc = "Delete Buffer" })
-
-vim.keymap.set("n", "<leader>bc", function()
-  require("snacks").bufdelete.other()
-end, { desc = "Delete Other Buffers" })
 
 -- ---------------------------------------------------------------------------
 -- lazydev.nvim
@@ -905,7 +824,6 @@ do
         { "<leader>h", group = "Hunk" },
         { "<leader>j", group = "Jump" },
         { "<leader>l", group = "LSP" },
-        { "<leader>n", group = "Notification" },
         { "<leader>p", group = "Packages" },
         { "<leader>t", group = "Terminal" },
         { "<leader>q", group = "Quickfix" },

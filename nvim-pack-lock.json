@@ -78,10 +78,6 @@
       "rev": "21dd77529da03ed7f7e233dd4c7e67b6f31e2690",
       "src": "https://github.com/b0o/schemastore.nvim"
     },
-    "snacks.nvim": {
-      "rev": "b7ad0b6936caf42f8b62602db05b13dcad749783",
-      "src": "https://github.com/folke/snacks.nvim"
-    },
     "which-key.nvim": {
       "rev": "3aab2147e74890957785941f0c1ad87d0a44c15a",
       "src": "https://github.com/folke/which-key.nvim"
